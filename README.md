@@ -50,8 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # check for the most recent release: https://github.com/zentered/conventional-pull-request-action/releases
-      # v1 is the major line maintained by Zentered; pin a full tag such as v1.0.0 to lock a version
-      - uses: zentered/conventional-pull-request-action@v1
+      - uses: zentered/conventional-pull-request-action@v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -117,6 +116,8 @@ git commit
 We use [Release Please](https://github.com/googleapis/release-please-action) to automate releases.
 
 Once feature/bugfix/etc PRs are merged, a Release Pull Request should be automatically created, approve the PR and merge.
+
+Merging it creates the release and moves the major tag (for example `v1`) to the released commit.
 
 ## FAQ
 
