@@ -5,6 +5,10 @@ on:
       - main
   # Run by hand to move the major tag again when that step failed.
   workflow_dispatch:
+# Overlapping runs could move the major tag back to an older release.
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   release-please:
     permissions:
