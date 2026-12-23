@@ -117,7 +117,7 @@ We use [Release Please](https://github.com/googleapis/release-please-action) to 
 
 Once feature/bugfix/etc PRs are merged, a Release Pull Request should be automatically created, approve the PR and merge.
 
-Merging it creates the release and moves the major tag (for example `v1`) to the released commit.
+Merging it creates the release and moves the major tag (for example `v1`) to the released commit. If the tag step fails, run the `release` workflow by hand to move the tag to the latest release.
 
 ## FAQ
 

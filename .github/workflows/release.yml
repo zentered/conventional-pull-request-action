@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - main
+  # Run by hand to move the major tag again when that step failed.
+  workflow_dispatch:
 jobs:
   release-please:
     permissions:
@@ -14,12 +16,17 @@ jobs:
         id: release
         with:
           release-type: node
+      # release-please creates the release before it updates the release PR, so
+      # these steps also run when the PR update fails.
       - uses: actions/checkout@v4
-        if: ${{ steps.release.outputs.release_created == 'true' }}
+        if: ${{ !cancelled() && (steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
         with:
-          ref: ${{ steps.release.outputs.tag_name }}
-      - name: Move the major tag to the new release
-        if: ${{ steps.release.outputs.release_created == 'true' }}
+          fetch-depth: 0
+      - name: Move the major tag to the latest release
+        if: ${{ !cancelled() && (steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
         env:
-          MAJOR: ${{ steps.release.outputs.major }}
-        run: git push --force origin "HEAD:refs/tags/v$MAJOR"
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          tag="${TAG:-$(gh release view --json tagName --jq .tagName)}"
+          git push --force origin "$tag^{commit}:refs/tags/${tag%%.*}"
