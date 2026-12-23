@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - main
+  # Run by hand to move the major tag again when that step failed.
+  workflow_dispatch:
+# Overlapping runs could move the major tag back to an older release.
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   release-please:
     permissions:
@@ -11,5 +17,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
+        id: release
         with:
           release-type: node
+      # release-please creates the release before it updates the release PR, so
+      # these steps also run when the PR update fails.
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() && (steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
+        with:
+          fetch-depth: 0
+      - name: Move the major tag to the latest release
+        if: ${{ !cancelled() && (steps.release.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          tag="${TAG:-$(gh release view --json tagName --jq .tagName)}"
+          git push --force origin "$tag^{commit}:refs/tags/${tag%%.*}"
