@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.0.1](https://github.com/zentered/conventional-pull-request-action/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* rebuild dist and pin the usage example to v1.0.0 ([2a2fc9f](https://github.com/zentered/conventional-pull-request-action/commit/2a2fc9ff88035eaf79bfb44d570168ad72e78d72))
+* rebuild dist with the locked dependencies ([091975e](https://github.com/zentered/conventional-pull-request-action/commit/091975e4adadeb7a28ce8ceacc9c4de17458fe1a))
+
 ## [1.0.0](https://github.com/zentered/conventional-pull-request-action/compare/v0.3.1...v1.0.0) (2026-04-22)
 
 
